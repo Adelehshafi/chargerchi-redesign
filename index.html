@@ -199,6 +199,20 @@ footer{padding-block:3rem 2rem}
 .reveal{opacity:1;transform:none;transition:opacity .8s,transform .8s}
 .js .reveal.pending{opacity:.001;transform:translateY(24px)}
 
+/* product showcase frames */
+.card .media{padding:14px;background:radial-gradient(120% 75% at 50% 0%,rgba(56,225,255,.16),transparent 62%),linear-gradient(165deg,#131d2b,#090d15)}
+.card .media img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.card:hover .media img{transform:scale(1.04) translateY(-5px);box-shadow:0 28px 60px rgba(0,0,0,.6),0 0 34px rgba(56,225,255,.28),0 0 0 1px rgba(56,225,255,.4)}
+.card .media::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(130%);transition:transform 1s}
+.card:hover .media::before{transform:translateX(-130%)}
+.card .media::after{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,225,255,.35),transparent);filter:blur(6px);opacity:0;transition:opacity .6s}
+.card:hover .media::after{opacity:1}
+.off,.card .specs{z-index:3}
+.result img{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(56,225,255,.3)}
+.post img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.post:hover img{transform:scale(1.06)}
+.post{overflow:hidden}
+
 /* v2: depth & motion */
 .aurora{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(90px);opacity:.6}
 .aurora i{position:absolute;width:44vmax;height:44vmax;border-radius:50%;animation:drift 24s ease-in-out infinite alternate}
@@ -332,7 +346,7 @@ main,footer{position:relative;z-index:1}
       </div>
 
       <div class="stage" id="stage">
-        <img class="stage-fallback" src="https://chargerchi.ir/wp-content/uploads/2026/09/hero-img-main.webp" alt="شارژر خودروی برقی">
+        <img class="stage-fallback" src="img/hero-img-main.webp" alt="شارژر خودروی برقی">
         <canvas id="scene" aria-label="نمایش سه‌بعدی شارژر دیواری در حال شارژ"></canvas>
         <div class="hud hud-1 glass">
           <svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" stroke="rgba(255,255,255,.1)"/><circle id="ringArc" cx="21" cy="21" r="17" stroke="url(#g)" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="30" transform="rotate(-90 21 21)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#38e1ff"/></linearGradient></defs></svg>
@@ -394,11 +408,11 @@ main,footer{position:relative;z-index:1}
         <a class="btn" href="#products">همه محصولات</a>
       </div>
       <div class="cats">
-        <a class="cat glass reveal" href="#products"><div><h3>شارژر دیواری</h3><span>۷٫۴ تا ۱۱ کیلووات</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/wall-ch01.png" alt="" loading="lazy"></a>
-        <a class="cat glass reveal" href="#products"><div><h3>شارژرهای پرتابل</h3><span>همراه همیشگی سفر</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/portable-ch01.png" alt="" loading="lazy"></a>
-        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات خودرو برقی</h3><span>مبدل، V2L و کابل</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/janebi01.png" alt="" loading="lazy"></a>
-        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات تعمیرگاهی</h3><span>خودروهای بنزینی</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/tools01.png" alt="" loading="lazy"></a>
-        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات صنعتی</h3><span>تستر و عیب‌یاب</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/11/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.jpg" alt="" loading="lazy" style="border-radius:18px;width:62%"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>شارژر دیواری</h3><span>۷٫۴ تا ۱۱ کیلووات</span></div><span class="go">←</span><img src="img/wall-ch01.webp" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>شارژرهای پرتابل</h3><span>همراه همیشگی سفر</span></div><span class="go">←</span><img src="img/portable-ch01.webp" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات خودرو برقی</h3><span>مبدل، V2L و کابل</span></div><span class="go">←</span><img src="img/janebi01.webp" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات تعمیرگاهی</h3><span>خودروهای بنزینی</span></div><span class="go">←</span><img src="img/tools01.webp" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات صنعتی</h3><span>تستر و عیب‌یاب</span></div><span class="go">←</span><img src="img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp" alt="" loading="lazy" style="border-radius:18px;width:62%"></a>
       </div>
     </section>
 
@@ -454,7 +468,7 @@ main,footer{position:relative;z-index:1}
     <section id="about" aria-labelledby="ah">
       <div class="about">
         <div class="about-img reveal">
-          <img src="https://chargerchi.ir/wp-content/uploads/2026/09/electric_car_charger_banner_950x700.webp" alt="شارژ خودروی برقی" loading="lazy">
+          <img src="img/electric_car_charger_banner_950x700.webp" alt="شارژ خودروی برقی" loading="lazy">
           <div class="badge8 glass"><b>+۸</b><span style="color:var(--muted);font-size:.85rem">سال تجربه</span></div>
         </div>
         <div class="reveal">
@@ -487,7 +501,7 @@ main,footer{position:relative;z-index:1}
       <div>
         <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span>شارژرچی</a>
         <p>فروش انواع شارژرهای خودروهای برقی و قطعات مرتبط؛ قیمت منصفانه، بهترین کیفیت.</p>
-        <img class="enamad" src="https://chargerchi.ir/wp-content/uploads/2026/10/ENAMAD02.png" alt="نماد اعتماد الکترونیکی" loading="lazy">
+        <img class="enamad" src="img/ENAMAD02.webp" alt="نماد اعتماد الکترونیکی" loading="lazy">
       </div>
       <div><h4>دسترسی سریع</h4><ul><li><a href="#top">خانه</a></li><li><a href="#products">فروشگاه</a></li><li><a href="#blog">وبلاگ</a></li><li><a href="#about">درباره و تماس</a></li></ul></div>
       <div><h4>دسته‌ها</h4><ul><li>شارژر دیواری</li><li>شارژرهای پرتابل</li><li>تجهیزات خودرو برقی</li><li>تجهیزات صنعتی</li></ul></div>
@@ -500,21 +514,21 @@ main,footer{position:relative;z-index:1}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 document.documentElement.classList.add('js');
-const U='https://chargerchi.ir/wp-content/uploads/';
+const U='';
 const fa=n=>Number(n).toLocaleString('fa-IR');
 const products=[
- {n:'شارژر خودرو برقی پرتابل ۷٫۴ کیلووات evran پرو',c:'charger',t:['GB/T','7.4kW'],p:59800000,o:67800000,img:'2026/10/1000269144-1-800x800.png'},
- {n:'شارژر خودرو برقی ۷٫۴ کیلووات دیواری ایکس ویژن',c:'charger',t:['TYPE2','7.4kW'],p:115000000,o:125000000,img:'2026/11/Wall-mounted-AC-Charger-1-600-600-22-1-1.jpg'},
- {n:'شارژر خودرو برقی پرتابل ۷ کیلووات آکسیوس',c:'charger',t:['GB/T','7kW'],p:87800000,o:98000000,img:'2026/11/IMG_20260730_120140-scaled.jpg'},
- {n:'شارژر خودرو برقی قابل حمل ۳٫۵ کیلووات رومادا',c:'charger',t:['TYPE2','3.5kW'],p:27800000,o:29900000,img:'2026/10/42702af6-278d-4808-a347-b859719d6275-scaled.jpg'},
- {n:'شارژر ۳٫۷ کیلووات پرتابل ایکس ویژن',c:'charger',t:['TYPE2','3.7kW'],p:47800000,o:49000000,img:'2026/11/3.5kW.jpeg'},
- {n:'مبدل شارژر خودرو TYPE2 به GB/T',c:'adapter',t:['TYPE2→GB/T'],p:13850000,o:16850000,img:'2026/10/'+encodeURIComponent('مبدل-ها')+'.jpg'},
- {n:'تبدیل برگشت جریان V2L کانکتور Type2',c:'adapter',t:['V2L','TYPE2'],p:17980000,o:19800000,img:'2026/11/IMG_20260814_095506-800x800.jpg'},
- {n:'تبدیل برگشت جریان V2L کانکتور GB/T',c:'adapter',t:['V2L','GB/T'],p:17550000,o:19800000,img:'2026/11/IMG_20260814_095506-800x800.jpg'},
- {n:'تستر کیفیت روغن موتور برند اتول',c:'tester',t:['OIL'],p:15755000,o:19800000,img:'2026/10/1769790772751-scaled.jpg'},
- {n:'دستگاه تستر کیفیت روغن هیدرولیک',c:'tester',t:['HYD'],p:15750000,o:18700000,img:'2026/11/IMG_b0b10f3b-0134-43f9-afc3-d72b54af8e44-scaled.jpg'},
- {n:'دستگاه تستر روغن گیربکس آتول مدل AS505',c:'tester',t:['AS505'],p:15750000,o:19800000,img:'2026/11/291b4d737b1de0fe9527e3072a32e865dee5f850_1778617937-scaled.jpg'},
- {n:'ردیاب و عیب‌یاب مدار خودرو A10222',c:'tester',t:['A10222'],p:28650000,o:29250000,img:'2026/11/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.jpg'}
+ {n:'شارژر خودرو برقی پرتابل ۷٫۴ کیلووات evran پرو',c:'charger',t:['GB/T','7.4kW'],p:59800000,o:67800000,img:'img/1000269144-1-800x800.webp'},
+ {n:'شارژر خودرو برقی ۷٫۴ کیلووات دیواری ایکس ویژن',c:'charger',t:['TYPE2','7.4kW'],p:115000000,o:125000000,img:'img/Wall-mounted-AC-Charger-1-600-600-22-1-1.webp'},
+ {n:'شارژر خودرو برقی پرتابل ۷ کیلووات آکسیوس',c:'charger',t:['GB/T','7kW'],p:87800000,o:98000000,img:'img/IMG_20260730_120140-scaled.webp'},
+ {n:'شارژر خودرو برقی قابل حمل ۳٫۵ کیلووات رومادا',c:'charger',t:['TYPE2','3.5kW'],p:27800000,o:29900000,img:'img/42702af6-278d-4808-a347-b859719d6275-scaled.webp'},
+ {n:'شارژر ۳٫۷ کیلووات پرتابل ایکس ویژن',c:'charger',t:['TYPE2','3.7kW'],p:47800000,o:49000000,img:'img/3.5kW.webp'},
+ {n:'مبدل شارژر خودرو TYPE2 به GB/T',c:'adapter',t:['TYPE2→GB/T'],p:13850000,o:16850000,img:'img/mobadel.webp'},
+ {n:'تبدیل برگشت جریان V2L کانکتور Type2',c:'adapter',t:['V2L','TYPE2'],p:17980000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
+ {n:'تبدیل برگشت جریان V2L کانکتور GB/T',c:'adapter',t:['V2L','GB/T'],p:17550000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
+ {n:'تستر کیفیت روغن موتور برند اتول',c:'tester',t:['OIL'],p:15755000,o:19800000,img:'img/1769790772751-scaled.webp'},
+ {n:'دستگاه تستر کیفیت روغن هیدرولیک',c:'tester',t:['HYD'],p:15750000,o:18700000,img:'img/IMG_b0b10f3b-0134-43f9-afc3-d72b54af8e44-scaled.webp'},
+ {n:'دستگاه تستر روغن گیربکس آتول مدل AS505',c:'tester',t:['AS505'],p:15750000,o:19800000,img:'img/291b4d737b1de0fe9527e3072a32e865dee5f850_1778617937-scaled.webp'},
+ {n:'ردیاب و عیب‌یاب مدار خودرو A10222',c:'tester',t:['A10222'],p:28650000,o:29250000,img:'img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp'}
 ];
 const posts=[
  ['راهنمای انتخاب شارژر خانگی خودروی برقی؛ پرتابل یا دیواری، ۳٫۵ تا ۱۱ کیلووات','ev-home-charger-guide'],
@@ -551,7 +565,7 @@ document.getElementById('q').addEventListener('input',e=>{
 });
 
 // posts
-document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post glass reveal" href="#blog"><img src="${U}2026/09/${p[1]}-1024x576.webp" alt="" loading="lazy"><div class="b"><span>راهنمای خودرو برقی</span><h3>${p[0]}</h3></div></a>`).join('');
+document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post glass reveal" href="#blog"><img src="img/${p[1]}-1024x576.webp" alt="" loading="lazy"><div class="b"><span>راهنمای خودرو برقی</span><h3>${p[0]}</h3></div></a>`).join('');
 
 // finder
 const pick={conn:'type2',use:'wall'};
