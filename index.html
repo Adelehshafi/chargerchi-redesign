@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>شارژرچی | طرح پیشنهادی بازطراحی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: night garage lit by charging light; glass panels over a live 3D wallbox, RTL, single column on phones */
+:root{
+  --bg:#070a10; --bg-2:#0b111b; --fg:#e8eef6; --muted:#8e9aab; --faint:#4f5b6c;
+  --volt:#38e1ff; --volt-2:#7c8cff; --volt-soft:rgba(56,225,255,.14); --ok:#5ef0a6; --sale:#ff6b8b;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08); --line:rgba(255,255,255,.09); --line-2:rgba(56,225,255,.35);
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+  --f-body:"Vazirmatn",Tahoma,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:24px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(50rem 36rem at 15% -5%,rgba(56,225,255,.12),transparent 65%),
+             radial-gradient(40rem 34rem at 100% 30%,rgba(124,140,255,.12),transparent 65%),
+             radial-gradient(36rem 30rem at 40% 110%,rgba(56,225,255,.08),transparent 70%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.35;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.mono{font-family:var(--f-mono);letter-spacing:.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:500;color:var(--volt);letter-spacing:.03em}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 12px var(--volt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:16px;border:1px solid var(--line);background:var(--glass-2);font-weight:500;font-size:.95rem;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.btn-volt{background:linear-gradient(135deg,var(--volt),var(--volt-2));color:#04121a;border-color:transparent;font-weight:800;box-shadow:0 10px 40px rgba(56,225,255,.3)}
+.btn-volt:hover{box-shadow:0 14px 50px rgba(56,225,255,.45)}
+.btn svg{width:18px;height:18px}
+section{padding-block:4.5rem}
+.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.2rem;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;margin-top:.5rem}
+.sec-head p{color:var(--muted);max-width:32rem}
+
+/* announcement + header */
+.topbar{font-size:.82rem;color:var(--muted);text-align:center;padding-block:.55rem;border-bottom:1px solid var(--line)}
+.topbar b{color:var(--fg);font-family:var(--f-mono);font-weight:500;direction:ltr;display:inline-block}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:14px}
+.nav{display:flex;align-items:center;gap:1.4rem;padding:.65rem .8rem .65rem 1.3rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.2rem}
+.logo-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--volt),var(--volt-2));box-shadow:0 0 24px rgba(56,225,255,.45)}
+.logo-mark svg{width:20px;height:20px}
+.menu{display:flex;gap:1.6rem;font-size:.94rem;color:var(--muted);margin-inline-start:1rem}
+.menu a:hover,.menu a.active{color:var(--fg)}
+.menu a.active{position:relative}
+.menu a.active::after{content:"";position:absolute;inset:auto 0 -6px;height:2px;border-radius:2px;background:var(--volt);box-shadow:0 0 10px var(--volt)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0;flex:0 1 280px}
+.search input{all:unset;flex:1;min-width:0;font-size:.9rem;color:var(--fg)}
+.search input::placeholder{color:var(--faint)}
+.search svg{width:17px;height:17px;color:var(--muted);flex:none}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding-inline:5px;border-radius:10px;background:var(--volt);color:#04121a;font-size:.72rem;font-weight:800;display:grid;place-items:center;transition:transform .3s}
+.cart-count.bump{transform:scale(1.35)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;align-items:center;padding-block:2.5rem 3rem;min-height:min(78vh,720px)}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:900;letter-spacing:-.01em;margin-block:1rem 1.2rem}
+.hero h1 .grad{background:linear-gradient(120deg,var(--volt),var(--volt-2) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--muted);font-size:1.08rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.6rem}
+.stats b{display:block;font-size:1.6rem;font-weight:900}
+.stats span{font-size:.85rem;color:var(--muted)}
+.stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;max-width:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage-fallback{position:absolute;inset:8%;border-radius:32px;object-fit:cover;opacity:0;transition:opacity .4s}
+.stage.no-webgl .stage-fallback{opacity:1}
+.hud{position:absolute;padding:.75rem 1rem;border-radius:18px;font-size:.82rem;display:flex;align-items:center;gap:.7rem;animation:float 6s ease-in-out infinite}
+.hud b{font-family:var(--f-mono);font-size:1.05rem}
+.hud-1{top:12%;right:2%}
+.hud-2{bottom:16%;left:0;animation-delay:-3s}
+.hud-3{bottom:4%;right:12%;animation-delay:-1.5s}
+.ring{width:42px;height:42px}
+.ring circle{fill:none;stroke-width:4}
+.dot-live{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:var(--r);overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.trust div{background:rgba(11,17,27,.85);backdrop-filter:blur(16px);padding:1.4rem 1.5rem;display:flex;gap:.9rem;align-items:center}
+.trust svg{width:26px;height:26px;color:var(--volt);flex:none}
+.trust b{display:block;font-size:.98rem}
+.trust span{font-size:.83rem;color:var(--muted)}
+
+/* finder */
+.finder{display:grid;grid-template-columns:1fr 1.1fr;gap:1.5rem;padding:2rem;position:relative;overflow:hidden}
+.finder::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(56,225,255,.18),transparent 65%);top:-160px;left:-120px;pointer-events:none}
+.finder h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;margin-top:.5rem}
+.opt-group{margin-top:1.4rem}
+.opt-group > span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opt{padding:.65rem 1.1rem;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:.92rem;transition:all .2s}
+.opt[aria-pressed="true"]{border-color:var(--volt);background:var(--volt-soft);color:var(--fg);box-shadow:inset 0 0 0 1px var(--volt)}
+.result{display:grid;grid-template-columns:150px 1fr;gap:1.3rem;align-items:center;padding:1.4rem;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);position:relative}
+.result img{width:150px;height:150px;object-fit:cover;border-radius:16px;background:#111a26}
+.result h3{font-size:1.15rem;margin-block:.3rem .6rem}
+.result .why{font-size:.9rem;color:var(--muted)}
+.result .price{margin-top:.8rem}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.75rem;padding:.2rem .6rem;border-radius:8px;border:1px solid var(--line-2);color:var(--volt);direction:ltr}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.cat{position:relative;padding:1.3rem;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s,border-color .35s}
+.cat:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.cat img{position:absolute;inset:auto -10% -12% auto;width:78%;opacity:.92;transition:transform .5s;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.cat:hover img{transform:scale(1.07) rotate(-3deg)}
+.cat h3{font-size:1.02rem;position:relative;z-index:1}
+.cat span{font-size:.82rem;color:var(--muted);position:relative;z-index:1}
+.cat .go{position:relative;z-index:1;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(0,0,0,.3)}
+
+/* products */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.5rem 1rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:.88rem;color:var(--muted)}
+.chip[aria-pressed="true"]{color:#04121a;background:var(--volt);border-color:var(--volt);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{display:flex;flex-direction:column;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 20px 60px rgba(56,225,255,.12)}
+.card .media{position:relative;aspect-ratio:1/1;background:linear-gradient(160deg,#121b28,#0a0f17);overflow:hidden}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .media img{transform:scale(1.06)}
+.off{position:absolute;top:12px;right:12px;background:var(--sale);color:#fff;font-weight:800;font-size:.78rem;padding:.25rem .6rem;border-radius:10px;font-family:var(--f-mono)}
+.card .specs{position:absolute;bottom:10px;left:10px;display:flex;gap:.35rem}
+.card .specs .tag{background:rgba(4,10,18,.7);backdrop-filter:blur(8px)}
+.card .body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card h3{font-size:.95rem;font-weight:500;line-height:1.75;min-height:3.3em}
+.price{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.price b{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.price small{font-size:.8rem;color:var(--muted)}
+.price s{font-size:.82rem;color:var(--faint)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:auto}
+.add{width:44px;height:44px;border-radius:14px;border:1px solid var(--line-2);background:var(--volt-soft);color:var(--volt);display:grid;place-items:center;cursor:pointer;transition:all .25s;flex:none}
+.add:hover{background:var(--volt);color:#04121a}
+.add svg{width:20px;height:20px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;padding:2rem}
+.calc h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;margin-top:.5rem}
+.slider{margin-top:1.5rem}
+.slider label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:.5rem}
+.slider label b{color:var(--fg);font-family:var(--f-mono)}
+input[type=range]{width:100%;accent-color:var(--volt);height:6px}
+.calc-out{display:grid;gap:1rem;align-content:center}
+.out{padding:1.3rem 1.4rem;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.out span{font-size:.85rem;color:var(--muted)}
+.out b{display:block;font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums;margin-top:.2rem}
+.out.main{border-color:var(--line-2);background:linear-gradient(150deg,var(--volt-soft),rgba(255,255,255,.02))}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:.8rem}
+.bar i{display:block;height:100%;width:50%;border-radius:6px;background:linear-gradient(90deg,var(--volt-2),var(--volt));box-shadow:0 0 16px var(--volt);transition:width .4s}
+.note{font-size:.8rem;color:var(--faint)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.about-img{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about-img .badge8{position:absolute;bottom:18px;right:18px;padding:1rem 1.2rem;border-radius:18px}
+.about-img .badge8 b{font-size:2rem;font-weight:900;display:block;line-height:1.2}
+.about p{color:var(--muted);margin-top:1rem}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.6rem}
+.feat div{display:flex;gap:.6rem;align-items:center;padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.92rem}
+.feat svg{width:20px;height:20px;color:var(--volt);flex:none}
+
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.post{overflow:hidden;transition:transform .35s,border-color .35s}
+.post:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.post img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.post .b{padding:1.1rem 1.2rem 1.3rem;display:grid;gap:.5rem}
+.post .b span{font-size:.78rem;color:var(--volt)}
+.post h3{font-size:1rem;font-weight:700;line-height:1.75}
+
+/* footer */
+footer{padding-block:3rem 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding:2.2rem}
+.foot h4{margin:0 0 .9rem;font-size:.95rem}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9rem;color:var(--muted)}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+.contact b{font-family:var(--f-mono);direction:ltr;display:inline-block;color:var(--fg)}
+.enamad{width:84px;margin-top:1rem;border-radius:12px;background:#fff;padding:6px}
+.concept{text-align:center;font-size:.78rem;color:var(--faint);margin-top:1.4rem}
+
+.reveal{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+.js .reveal.pending{opacity:.001;transform:translateY(24px)}
+
+@media (max-width:1100px){
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .menu{display:none}
+}
+@media (max-width:900px){
+  .hero,.finder,.calc,.about{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .stage{max-width:520px;margin-inline:auto}
+  .trust{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .posts{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .search{display:none}
+  .nav{gap:.6rem}
+  .cats{grid-template-columns:1fr 1fr}
+  .grid,.posts,.trust,.feat,.foot{grid-template-columns:1fr}
+  .result{grid-template-columns:1fr}
+  .result img{width:100%;height:200px}
+  .finder,.calc{padding:1.3rem}
+  .hud-1{right:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar">مشاوره رایگان خرید: <b>0914 178 0948</b> · پاسخ‌گویی در بله · اینستاگرام <b>@chargerchi_ir</b></div>
+
+<header>
+  <div class="wrap">
+    <nav class="nav glass" aria-label="منوی اصلی">
+      <a class="logo" href="#top">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span>
+        شارژرچی
+      </a>
+      <div class="menu">
+        <a class="active" href="#top">خانه</a>
+        <a href="#products">فروشگاه</a>
+        <a href="#finder">انتخاب شارژر</a>
+        <a href="#blog">وبلاگ</a>
+        <a href="#about">درباره و تماس</a>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="جستجو: شارژر Type2، مبدل، V2L…" aria-label="جستجو در فروشگاه">
+      </label>
+      <button class="icon-btn" type="button" aria-label="حساب من">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+        <span class="cart-count" id="cartCount">۰</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="h1" style="padding-top:2rem">
+      <div>
+        <span class="eyebrow">فروشگاه تخصصی شارژر خودروی برقی</span>
+        <h1 id="h1">شارژِ مطمئن،<br><span class="grad">سفرِ بی‌دغدغه</span></h1>
+        <p class="lead">شارژرهای دیواری و قابل‌حمل، مبدل‌های Type2 و GB/T و تجهیزات V2L؛ هر محصول پیش از ارسال از نظر سازگاری و ایمنی با خودروی شما بررسی می‌شود.</p>
+        <div class="hero-cta">
+          <a class="btn btn-volt" href="#products">مشاهده محصولات
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></a>
+          <a class="btn" href="#finder">شارژر مناسب خودروی من چیست؟</a>
+        </div>
+        <div class="stats">
+          <div><b>+۸ سال</b><span>تجربه در تجهیزات خودرو</span></div>
+          <div><b class="mono">3.5–11 kW</b><span>از پرتابل تا دیواری</span></div>
+          <div><b>۱۰۰٪</b><span>ضمانت اصالت کالا</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <img class="stage-fallback" src="https://chargerchi.ir/wp-content/uploads/2026/09/hero-img-main.webp" alt="شارژر خودروی برقی">
+        <canvas id="scene" aria-label="نمایش سه‌بعدی شارژر دیواری در حال شارژ"></canvas>
+        <div class="hud hud-1 glass">
+          <svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" stroke="rgba(255,255,255,.1)"/><circle id="ringArc" cx="21" cy="21" r="17" stroke="url(#g)" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="30" transform="rotate(-90 21 21)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#38e1ff"/></linearGradient></defs></svg>
+          <div><span style="color:var(--muted)">وضعیت باتری</span><b id="soc">۷۲٪</b></div>
+        </div>
+        <div class="hud hud-2 glass"><span class="dot-live"></span><div><span style="color:var(--muted)">توان شارژ</span> <b>7.4 kW</b></div></div>
+        <div class="hud hud-3 glass"><span class="tag">TYPE2</span><span class="tag">GB/T</span><span class="tag">CCS2</span></div>
+      </div>
+    </section>
+
+    <div class="trust reveal">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>ضمانت اصالت کالا</b><span>محصولات اورجینال و قابل پیگیری</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><div><b>بررسی سازگاری</b><span>با کانکتور و خودروی شما</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>مشاوره تخصصی خرید</b><span>تلفنی و در بله</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>ارسال سریع و ایمن</b><span>بسته‌بندی ضدضربه به سراسر کشور</span></div></div>
+    </div>
+
+    <section id="finder" aria-labelledby="fh">
+      <div class="finder glass reveal">
+        <div style="position:relative">
+          <span class="eyebrow">دستیار انتخاب</span>
+          <h2 id="fh">شارژر مناسب خودروی خودت را در ۱۰ ثانیه پیدا کن</h2>
+          <div class="opt-group">
+            <span>کانکتور خودروی شما</span>
+            <div class="opts" data-group="conn">
+              <button class="opt" type="button" data-v="type2" aria-pressed="true">Type2 (اروپایی)</button>
+              <button class="opt" type="button" data-v="gbt" aria-pressed="false">GB/T (چینی)</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span>کجا شارژ می‌کنید؟</span>
+            <div class="opts" data-group="use">
+              <button class="opt" type="button" data-v="wall" aria-pressed="true">پارکینگ ثابت خانه</button>
+              <button class="opt" type="button" data-v="portable" aria-pressed="false">جاهای مختلف و سفر</button>
+              <button class="opt" type="button" data-v="v2l" aria-pressed="false">برق گرفتن از خودرو</button>
+            </div>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <img id="rImg" src="" alt="">
+          <div>
+            <span class="tag" id="rTag">TYPE2 · 7.4 kW</span>
+            <h3 id="rName"></h3>
+            <p class="why" id="rWhy"></p>
+            <div class="price"><b id="rPrice"></b><small>تومان</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cats" aria-labelledby="ch" style="padding-top:1rem">
+      <div class="sec-head">
+        <div><span class="eyebrow">دسته‌بندی‌ها</span><h2 id="ch">هر چیزی که خودروی شما لازم دارد</h2></div>
+        <a class="btn" href="#products">همه محصولات</a>
+      </div>
+      <div class="cats">
+        <a class="cat glass reveal" href="#products"><div><h3>شارژر دیواری</h3><span>۷٫۴ تا ۱۱ کیلووات</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/wall-ch01.png" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>شارژرهای پرتابل</h3><span>همراه همیشگی سفر</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/portable-ch01.png" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات خودرو برقی</h3><span>مبدل، V2L و کابل</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/janebi01.png" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات تعمیرگاهی</h3><span>خودروهای بنزینی</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/09/tools01.png" alt="" loading="lazy"></a>
+        <a class="cat glass reveal" href="#products"><div><h3>تجهیزات صنعتی</h3><span>تستر و عیب‌یاب</span></div><span class="go">←</span><img src="https://chargerchi.ir/wp-content/uploads/2026/11/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.jpg" alt="" loading="lazy" style="border-radius:18px;width:62%"></a>
+      </div>
+    </section>
+
+    <section id="products" aria-labelledby="ph">
+      <div class="sec-head">
+        <div><span class="eyebrow">پرفروش‌ترین‌ها و پیشنهادهای ویژه</span><h2 id="ph">محصولات منتخب</h2></div>
+        <div class="chips" role="group" aria-label="فیلتر محصولات">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">همه</button>
+          <button class="chip" type="button" data-f="charger" aria-pressed="false">شارژر</button>
+          <button class="chip" type="button" data-f="adapter" aria-pressed="false">مبدل و V2L</button>
+          <button class="chip" type="button" data-f="tester" aria-pressed="false">تستر و عیب‌یاب</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section aria-labelledby="calch">
+      <div class="calc glass reveal">
+        <div>
+          <span class="eyebrow">محاسبه‌گر زمان شارژ</span>
+          <h2 id="calch">با این شارژر، باتری من کی پر می‌شود؟</h2>
+          <div class="slider"><label for="cap">ظرفیت باتری <b id="capV">60 kWh</b></label><input id="cap" type="range" min="20" max="110" step="5" value="60"></div>
+          <div class="slider"><label for="pw">توان شارژر <b id="pwV">7.4 kW</b></label><input id="pw" type="range" min="0" max="4" step="1" value="2"></div>
+          <div class="slider"><label for="soc0">شارژ فعلی باتری <b id="soc0V">20%</b></label><input id="soc0" type="range" min="0" max="70" step="5" value="20"></div>
+        </div>
+        <div class="calc-out">
+          <div class="out main"><span>زمان تقریبی تا ۸۰٪</span><b id="t80">۵ ساعت و ۱۰ دقیقه</b><div class="bar"><i id="barFill"></i></div></div>
+          <div class="out"><span>زمان تقریبی تا ۱۰۰٪</span><b id="t100">۷ ساعت و ۴۰ دقیقه</b></div>
+          <p class="note">محاسبه تقریبی با ۹۰٪ بازده شارژ؛ توان واقعی به خودرو و برق ساختمان بستگی دارد.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="ah">
+      <div class="about">
+        <div class="about-img reveal">
+          <img src="https://chargerchi.ir/wp-content/uploads/2026/09/electric_car_charger_banner_950x700.webp" alt="شارژ خودروی برقی" loading="lazy">
+          <div class="badge8 glass"><b>+۸</b><span style="color:var(--muted);font-size:.85rem">سال تجربه</span></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">درباره‌ی شارژرچی</span>
+          <h2 id="ah" style="font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;margin-top:.5rem">دقیقاً همان چیزی را می‌خرید که خودروی‌تان لازم دارد</h2>
+          <p>شارژرچی فروشگاه تخصصی شارژر و لوازم جانبی خودروهای برقی است. از شارژرهای دیواری و قابل‌حمل تا مبدل‌های Type2، GB/T و CCS2، هر محصول را پیش از عرضه از نظر سازگاری و ایمنی بررسی می‌کنیم.</p>
+          <div class="feat">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>ضمانت اصالت کالا</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>بررسی سازگاری با خودرو</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>مشاوره تخصصی خرید</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>ارسال سریع و ایمن</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" aria-labelledby="bh">
+      <div class="sec-head">
+        <div><span class="eyebrow">راهنمای خودرو برقی</span><h2 id="bh">قبل از خرید، بیشتر بدانید</h2></div>
+        <a class="btn" href="#blog">همه مقاله‌ها</a>
+      </div>
+      <div class="posts" id="posts"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot glass">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span>شارژرچی</a>
+        <p>فروش انواع شارژرهای خودروهای برقی و قطعات مرتبط؛ قیمت منصفانه، بهترین کیفیت.</p>
+        <img class="enamad" src="https://chargerchi.ir/wp-content/uploads/2026/10/ENAMAD02.png" alt="نماد اعتماد الکترونیکی" loading="lazy">
+      </div>
+      <div><h4>دسترسی سریع</h4><ul><li><a href="#top">خانه</a></li><li><a href="#products">فروشگاه</a></li><li><a href="#blog">وبلاگ</a></li><li><a href="#about">درباره و تماس</a></li></ul></div>
+      <div><h4>دسته‌ها</h4><ul><li>شارژر دیواری</li><li>شارژرهای پرتابل</li><li>تجهیزات خودرو برقی</li><li>تجهیزات صنعتی</li></ul></div>
+      <div class="contact"><h4>تماس با ما</h4><ul><li>تلفن و بله: <b>0914 178 0948</b></li><li>اینستاگرام: <b>@chargerchi_ir</b></li></ul></div>
+    </div>
+    <p class="concept">طرح پیشنهادی بازطراحی رابط کاربری شارژرچی · نسخه نمایشی</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+const U='https://chargerchi.ir/wp-content/uploads/';
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const products=[
+ {n:'شارژر خودرو برقی پرتابل ۷٫۴ کیلووات evran پرو',c:'charger',t:['GB/T','7.4kW'],p:59800000,o:67800000,img:'2026/10/1000269144-1-800x800.png'},
+ {n:'شارژر خودرو برقی ۷٫۴ کیلووات دیواری ایکس ویژن',c:'charger',t:['TYPE2','7.4kW'],p:115000000,o:125000000,img:'2026/11/Wall-mounted-AC-Charger-1-600-600-22-1-1.jpg'},
+ {n:'شارژر خودرو برقی پرتابل ۷ کیلووات آکسیوس',c:'charger',t:['GB/T','7kW'],p:87800000,o:98000000,img:'2026/11/IMG_20260730_120140-scaled.jpg'},
+ {n:'شارژر خودرو برقی قابل حمل ۳٫۵ کیلووات رومادا',c:'charger',t:['TYPE2','3.5kW'],p:27800000,o:29900000,img:'2026/10/42702af6-278d-4808-a347-b859719d6275-scaled.jpg'},
+ {n:'شارژر ۳٫۷ کیلووات پرتابل ایکس ویژن',c:'charger',t:['TYPE2','3.7kW'],p:47800000,o:49000000,img:'2026/11/3.5kW.jpeg'},
+ {n:'مبدل شارژر خودرو TYPE2 به GB/T',c:'adapter',t:['TYPE2→GB/T'],p:13850000,o:16850000,img:'2026/10/'+encodeURIComponent('مبدل-ها')+'.jpg'},
+ {n:'تبدیل برگشت جریان V2L کانکتور Type2',c:'adapter',t:['V2L','TYPE2'],p:17980000,o:19800000,img:'2026/11/IMG_20260814_095506-800x800.jpg'},
+ {n:'تبدیل برگشت جریان V2L کانکتور GB/T',c:'adapter',t:['V2L','GB/T'],p:17550000,o:19800000,img:'2026/11/IMG_20260814_095506-800x800.jpg'},
+ {n:'تستر کیفیت روغن موتور برند اتول',c:'tester',t:['OIL'],p:15755000,o:19800000,img:'2026/10/1769790772751-scaled.jpg'},
+ {n:'دستگاه تستر کیفیت روغن هیدرولیک',c:'tester',t:['HYD'],p:15750000,o:18700000,img:'2026/11/IMG_b0b10f3b-0134-43f9-afc3-d72b54af8e44-scaled.jpg'},
+ {n:'دستگاه تستر روغن گیربکس آتول مدل AS505',c:'tester',t:['AS505'],p:15750000,o:19800000,img:'2026/11/291b4d737b1de0fe9527e3072a32e865dee5f850_1778617937-scaled.jpg'},
+ {n:'ردیاب و عیب‌یاب مدار خودرو A10222',c:'tester',t:['A10222'],p:28650000,o:29250000,img:'2026/11/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.jpg'}
+];
+const posts=[
+ ['راهنمای انتخاب شارژر خانگی خودروی برقی؛ پرتابل یا دیواری، ۳٫۵ تا ۱۱ کیلووات','ev-home-charger-guide'],
+ ['تفاوت کانکتورهای TYPE2، GB/T و CCS2؛ چه زمانی به مبدل نیاز دارید؟','ev-charging-connectors'],
+ ['زمان و هزینه شارژ خودروی برقی در ایران؛ فرمول محاسبه با مثال','ev-charging-cost-time'],
+ ['V2L چیست؟ راهنمای گرفتن برق ۲۲۰ ولت از باتری خودروی برقی','v2l-adapter-guide'],
+ ['نصب شارژر خودروی برقی در خانه و آپارتمان؛ برق‌کشی، ارت و ایمنی','ev-charger-installation-safety'],
+ ['عادت‌های درست شارژ برای افزایش عمر باتری خودروی برقی','ev-battery-charging-habits']
+];
+
+// products
+const grid=document.getElementById('grid');
+function card(p){
+  const off=Math.round((1-p.p/p.o)*100);
+  return `<article class="card glass reveal" data-c="${p.c}">
+    <div class="media"><img src="${U+p.img}" alt="${p.n}" loading="lazy">${off>0?`<span class="off">${fa(off)}٪−</span>`:''}
+      <div class="specs">${p.t.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+    <div class="body"><h3>${p.n}</h3>
+      <div class="row"><div class="price"><b>${fa(p.p)}</b><small>تومان</small><s>${fa(p.o)}</s></div>
+      <button class="add" type="button" aria-label="افزودن ${p.n} به سبد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
+}
+grid.innerHTML=products.map(card).join('');
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));
+  const f=ch.dataset.f;
+  grid.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.c===f));
+}));
+let cart=0;const cc=document.getElementById('cartCount');
+grid.addEventListener('click',e=>{ if(e.target.closest('.add')){cart++;cc.textContent=fa(cart);cc.classList.add('bump');setTimeout(()=>cc.classList.remove('bump'),300);} });
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  grid.querySelectorAll('.card').forEach((c,i)=>{ c.hidden = v && !(products[i].n+products[i].t.join(' ')).toLowerCase().includes(v); });
+  if(v) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+});
+
+// posts
+document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post glass reveal" href="#blog"><img src="${U}2026/09/${p[1]}-1024x576.webp" alt="" loading="lazy"><div class="b"><span>راهنمای خودرو برقی</span><h3>${p[0]}</h3></div></a>`).join('');
+
+// finder
+const pick={conn:'type2',use:'wall'};
+const rec={
+ 'type2-wall':[1,'برای پارکینگ ثابت، شارژر دیواری ۷٫۴ کیلووات سریع‌ترین گزینه خانگی است و هر شب باتری را کامل می‌کند.'],
+ 'gbt-wall':[0,'برای خودروهای GB/T، این شارژر ۷٫۴ کیلووات هم در پارکینگ و هم در سفر کار می‌کند.'],
+ 'type2-portable':[3,'سبک و قابل حمل؛ با هر پریز استاندارد و بدون نیاز به نصب، همه‌جا همراه شماست.'],
+ 'gbt-portable':[2,'پرتابل با توان ۷ کیلووات؛ سرعت شارژ نزدیک به دیواری، با امکان جابه‌جایی.'],
+ 'type2-v2l':[6,'برق ۲۲۰ ولت را از باتری خودروی Type2 بگیرید؛ برای کمپ، سفر و وسایل برقی.'],
+ 'gbt-v2l':[7,'برق ۲۲۰ ولت را از باتری خودروی GB/T بگیرید؛ برای کمپ، سفر و وسایل برقی.']
+};
+function renderRec(){
+  const [i,why]=rec[pick.conn+'-'+pick.use], p=products[i];
+  document.getElementById('rImg').src=U+p.img; document.getElementById('rImg').alt=p.n;
+  document.getElementById('rName').textContent=p.n; document.getElementById('rWhy').textContent=why;
+  document.getElementById('rTag').textContent=p.t.join(' · '); document.getElementById('rPrice').textContent=fa(p.p);
+}
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  pick[g.dataset.group]=b.dataset.v; renderRec();
+}));
+renderRec();
+
+// charge calculator
+const powers=[3.5,3.7,7.4,11,22];
+const $=id=>document.getElementById(id);
+function dur(h){const m=Math.round(h*60);const H=Math.floor(m/60),M=m%60;return (H?fa(H)+' ساعت':'')+(H&&M?' و ':'')+(M?fa(M)+' دقیقه':'')||'کمتر از ۱ دقیقه';}
+function calc(){
+  const cap=+$('cap').value,pw=powers[+$('pw').value],s0=+$('soc0').value;
+  $('capV').textContent=cap+' kWh';$('pwV').textContent=pw+' kW';$('soc0V').textContent=s0+'%';
+  const eff=.9;
+  $('t80').textContent=dur(cap*Math.max(0,80-s0)/100/(pw*eff));
+  $('t100').textContent=dur(cap*(100-s0)/100/(pw*eff));
+  $('barFill').style.width=s0+'%';
+}
+['cap','pw','soc0'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+// hud battery animation
+(function(){let s=72;const arc=$('ringArc'),el=$('soc');
+  setInterval(()=>{s=s>=99?60:s+1;el.textContent=fa(s)+'٪';arc.setAttribute('stroke-dashoffset',107-107*s/100);},900);})();
+
+// reveal on scroll (content stays visible without JS/observer)
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pending');io.observe(el);}});
+})();
+
+// 3D hero
+(function(){
+  const stage=$('stage'),canvas=$('scene');
+  if(!window.THREE){stage.classList.add('no-webgl');return;}
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){stage.classList.add('no-webgl');return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,.2,10.5);
+  scene.add(new THREE.AmbientLight(0x8899bb,.55));
+  const kc=new THREE.PointLight(0x38e1ff,2.2,30);kc.position.set(3.5,3,5);scene.add(kc);
+  const kv=new THREE.PointLight(0x7c8cff,1.8,30);kv.position.set(-4,-1.5,4);scene.add(kv);
+  const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(-2,4,6);scene.add(dl);
+
+  const rig=new THREE.Group();scene.add(rig);
+  // wallbox body
+  const box=new THREE.Group();rig.add(box);
+  const bodyMat=new THREE.MeshPhysicalMaterial({color:0x111a27,metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.15});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.3,3.1,.62),bodyMat);box.add(body);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.32,3.12,.64)),new THREE.LineBasicMaterial({color:0x38e1ff,transparent:true,opacity:.35}));box.add(edges);
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.05,2.85),new THREE.MeshPhysicalMaterial({color:0x9fdcff,metalness:0,roughness:.05,transparent:true,opacity:.12,clearcoat:1}));
+  glass.position.z=.32;box.add(glass);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.58,.045,20,120),new THREE.MeshBasicMaterial({color:0x38e1ff}));ring.position.set(0,.45,.33);box.add(ring);
+  const ringGlow=new THREE.Mesh(new THREE.TorusGeometry(.58,.16,20,120),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));ringGlow.position.copy(ring.position);box.add(ringGlow);
+  const bolt=new THREE.Shape();[[.06,.3],[-.14,-.02],[.0,-.02],[-.06,-.3],[.14,.04],[0,.04]].forEach((p,i)=>i?bolt.lineTo(p[0],p[1]):bolt.moveTo(p[0],p[1]));
+  const boltM=new THREE.Mesh(new THREE.ShapeGeometry(bolt),new THREE.MeshBasicMaterial({color:0xe8f7ff}));boltM.position.set(0,.45,.335);boltM.scale.set(1.4,1.4,1);box.add(boltM);
+  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.22,.06,.01),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.25}));b.position.set(-.5+i*.25,-.55,.33);b.userData.i=i;box.add(b);box.userData.bars=(box.userData.bars||[]).concat(b);}
+  const holster=new THREE.Mesh(new THREE.CylinderGeometry(.2,.24,.5,32),bodyMat);holster.rotation.x=Math.PI/2;holster.position.set(0,-1.15,.5);box.add(holster);
+  // cable with energy pulses
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-1.15,.7),new THREE.Vector3(.2,-2.1,1.3),new THREE.Vector3(1.6,-2.6,1.1),new THREE.Vector3(2.9,-1.9,.4),new THREE.Vector3(3.4,-.4,-.4),new THREE.Vector3(4.4,.6,-1.4)]);
+  const cable=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.075,14,false),new THREE.MeshPhysicalMaterial({color:0x0c1119,metalness:.3,roughness:.45,clearcoat:.6}));rig.add(cable);
+  const pulses=[];const pm=new THREE.MeshBasicMaterial({color:0x7ff0ff});const pg=new THREE.SphereGeometry(.07,16,16);
+  const gm=new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false});const gg=new THREE.SphereGeometry(.2,16,16);
+  for(let i=0;i<7;i++){const m=new THREE.Mesh(pg,pm);const g=new THREE.Mesh(gg,gm);m.add(g);rig.add(m);pulses.push(m);}
+  // orbit rings
+  const orbits=[];for(let i=0;i<3;i++){const o=new THREE.Mesh(new THREE.TorusGeometry(2.6+i*.55,.008,8,200),new THREE.MeshBasicMaterial({color:i%2?0x7c8cff:0x38e1ff,transparent:true,opacity:.22}));o.rotation.x=Math.PI/2.4+i*.12;o.rotation.y=i*.4;rig.add(o);orbits.push(o);}
+  // particles
+  const N=500,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*12;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6-1;}
+  const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x8fe9ff,size:.03,transparent:true,opacity:.7,depthWrite:false}));scene.add(pts);
+
+  rig.rotation.y=-.35;rig.position.x=-.4;
+  let mx=0,my=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+  stage.addEventListener('pointerleave',()=>{mx=0;my=0;});
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(stage);resize();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clock=new THREE.Clock();let visible=true;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(stage);
+  function frame(){
+    requestAnimationFrame(frame);if(!visible)return;
+    const t=still?0:clock.getElapsedTime();
+    rig.rotation.y+=((-.35+Math.sin(t*.35)*.18+mx*.6)-rig.rotation.y)*.05;
+    rig.rotation.x+=((my*.25)-rig.rotation.x)*.05;
+    box.position.y=Math.sin(t*.9)*.08;
+    const k=.5+.5*Math.sin(t*2.2);ring.material.color.setHSL(.53,1,.55+k*.15);ringGlow.material.opacity=.12+k*.18;
+    (box.userData.bars||[]).forEach(b=>{b.material.opacity=((t*1.6)%5>b.userData.i)?.95:.18;});
+    pulses.forEach((p,i)=>{const u=((t*.18)+i/pulses.length)%1;p.position.copy(curve.getPointAt(1-u));p.position.y+=box.position.y*(1-u);});
+    orbits.forEach((o,i)=>o.rotation.z=t*(.08+i*.04)*(i%2?-1:1));
+    pts.rotation.y=t*.02;
+    renderer.render(scene,cam);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
