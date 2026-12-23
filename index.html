@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>شارژرچی | طرح پیشنهادی بازطراحی</title>
+<title>Chargerchi · Redesign Proposal</title>
+<link rel="icon" href="data:,">
+<script>
+/* English by default; Persian with ?lang=fa or the language button. */
+(function () {
+  var l = 'en', q = new URLSearchParams(location.search).get('lang');
+  try { if (localStorage.getItem('chargerchi-lang') === 'fa') l = 'fa'; } catch (e) { /* storage blocked */ }
+  if (q === 'fa' || q === 'en') l = q;
+  document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -67,7 +77,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block
 .search svg{width:17px;height:17px;color:var(--muted);flex:none}
 .icon-btn{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;flex:none}
 .icon-btn svg{width:20px;height:20px}
-.cart-count{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding-inline:5px;border-radius:10px;background:var(--volt);color:#04121a;font-size:.72rem;font-weight:800;display:grid;place-items:center;transition:transform .3s}
+.cart-count{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding-inline:5px;border-radius:10px;background:var(--volt);color:#04121a;font-size:.72rem;font-weight:800;display:grid;place-items:center;transition:transform .3s}
 .cart-count.bump{transform:scale(1.35)}
 
 /* hero */
@@ -299,38 +309,57 @@ main,footer{position:relative;z-index:1}
   .hud-1{right:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* English layout: mirrored details and live text over the Persian lettering in the category banners */
+.lang-btn{width:auto;padding-inline:12px;font-size:.85rem;font-weight:700}
+[lang=en]{--f-body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+[lang=en] body{line-height:1.6}[lang=en] :is(h1,h2){letter-spacing:-.02em;line-height:1.15}[lang=en] .card h3{line-height:1.45;min-height:2.9em}[lang=en] .post h3{line-height:1.45}
+[dir=ltr] .flip{transform:rotate(180deg);transform-origin:12px 12px}
+[dir=ltr] .progress{transform-origin:left;background:linear-gradient(90deg,var(--volt),var(--volt-2))}
+[dir=ltr] .jsteps li.on{transform:translateX(6px)}
+[dir=ltr] .bat{transform:rotateX(16deg) rotateY(24deg)}
+[dir=ltr] .bat::before{left:auto;right:-15px;border-radius:0 7px 7px 0}
+[dir=ltr] .bat-fill i{right:auto;left:0;background:linear-gradient(90deg,var(--volt),var(--volt-2))}
+.cat-en{position:absolute;inset:0 0 0 auto;width:47%;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.8rem;padding:0 6% 0 9%;background:linear-gradient(90deg,transparent,#04161d 24%,#031016)}
+.cat-en b{font-size:clamp(1.15rem,2.5vw,2rem);font-weight:800;line-height:1.15}
+.cat-en i{font-style:normal;font-weight:700;font-size:clamp(.8rem,1.2vw,1rem);padding:.35rem 1rem;border-radius:8px;background:var(--volt);color:#04121a}
+[lang=fa] .cat-en{display:none}
+.contact li{line-height:1.7}
+.trust div div{display:block;padding:0;background:none;backdrop-filter:none}
+@media (max-width:560px){.icon-btn[aria-label="My account"],.icon-btn[aria-label="حساب من"]{display:none}.nav .icon-btn:first-of-type{margin-inline-start:auto}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="topbar">مشاوره رایگان خرید: <b>0914 178 0948</b> · پاسخ‌گویی در بله · اینستاگرام <b>@chargerchi_ir</b></div>
+<div class="topbar"><tr-text data-fa="مشاوره رایگان خرید:">Free buying advice:</tr-text> <b data-fa="0914 178 0948">+98 914 178 0948</b> <tr-text data-fa="· پاسخ‌گویی در بله · اینستاگرام">· Also on Bale messenger · Instagram</tr-text> <b>@chargerchi_ir</b></div>
 
 <header>
   <div class="wrap">
-    <nav class="nav glass" aria-label="منوی اصلی">
+    <nav class="nav glass" aria-label="Main menu" data-fa-aria-label="منوی اصلی">
       <a class="logo" href="#top">
         <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span>
-        شارژرچی
+        <tr-text data-fa="شارژرچی">Chargerchi</tr-text>
       </a>
       <div class="menu">
-        <a class="active" href="#top">خانه</a>
-        <a href="#products">فروشگاه</a>
-        <a href="#finder">انتخاب شارژر</a>
-        <a href="#blog">وبلاگ</a>
-        <a href="#about">درباره و تماس</a>
+        <a class="active" href="#top" data-fa="خانه">Home</a>
+        <a href="#products" data-fa="فروشگاه">Shop</a>
+        <a href="#finder" data-fa="انتخاب شارژر">Find a charger</a>
+        <a href="#blog" data-fa="وبلاگ">Blog</a>
+        <a href="#about" data-fa="درباره و تماس">About and contact</a>
       </div>
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="جستجو: شارژر Type2، مبدل، V2L…" aria-label="جستجو در فروشگاه">
+        <input id="q" type="search" placeholder="Search: Type 2, adapter, V2L…" data-fa-placeholder="جستجو: شارژر Type2، مبدل، V2L…" aria-label="Search the shop" data-fa-aria-label="جستجو در فروشگاه">
       </label>
-      <button class="icon-btn" type="button" aria-label="حساب من">
+      <button class="icon-btn lang-btn" id="langBtn" type="button" lang="fa">فارسی</button>
+      <button class="icon-btn" type="button" aria-label="My account" data-fa-aria-label="حساب من">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       </button>
-      <button class="icon-btn" type="button" aria-label="سبد خرید">
+      <button class="icon-btn" type="button" aria-label="Cart" data-fa-aria-label="سبد خرید">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
-        <span class="cart-count" id="cartCount">۰</span>
+        <span class="cart-count" id="cartCount" data-fa="۰">0</span>
       </button>
     </nav>
   </div>
@@ -341,29 +370,29 @@ main,footer{position:relative;z-index:1}
 
     <section class="hero" aria-labelledby="h1" style="padding-top:2rem">
       <div>
-        <span class="eyebrow">فروشگاه تخصصی شارژر خودروی برقی</span>
-        <h1 id="h1"><span class="w" style="animation-delay:.05s">شارژِ</span> <span class="w" style="animation-delay:.18s">مطمئن،</span><br><span class="w grad" style="animation-delay:.34s">سفرِ</span> <span class="w grad" style="animation-delay:.48s">بی‌دغدغه</span></h1>
-        <p class="lead">شارژرهای دیواری و قابل‌حمل، مبدل‌های Type2 و GB/T و تجهیزات V2L؛ هر محصول پیش از ارسال از نظر سازگاری و ایمنی با خودروی شما بررسی می‌شود.</p>
+        <span class="eyebrow" data-fa="فروشگاه تخصصی شارژر خودروی برقی">The EV charger specialists</span>
+        <h1 id="h1"><span class="w" style="animation-delay:.05s" data-fa="شارژِ">Reliable</span> <span class="w" style="animation-delay:.18s" data-fa="مطمئن،">charging,</span><br><span class="w grad" style="animation-delay:.34s" data-fa="سفرِ">worry-free</span> <span class="w grad" style="animation-delay:.48s" data-fa="بی‌دغدغه">trips</span></h1>
+        <p class="lead" data-fa="شارژرهای دیواری و قابل‌حمل، مبدل‌های Type2 و GB/T و تجهیزات V2L؛ هر محصول پیش از ارسال از نظر سازگاری و ایمنی با خودروی شما بررسی می‌شود.">Wall and portable chargers, Type 2 and GB/T adapters, and V2L equipment. We check every product for safety and compatibility with your car before it ships.</p>
         <div class="hero-cta">
-          <a class="btn btn-volt" href="#products">مشاهده محصولات
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></a>
-          <a class="btn" href="#finder">شارژر مناسب خودروی من چیست؟</a>
+          <a class="btn btn-volt" href="#products"><tr-text data-fa="مشاهده محصولات">Shop products</tr-text>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path class="flip" d="M15 18 9 12l6-6"/></svg></a>
+          <a class="btn" href="#finder" data-fa="شارژر مناسب خودروی من چیست؟">Which charger fits my car?</a>
         </div>
         <div class="stats">
-          <div><b>+۸ سال</b><span>تجربه در تجهیزات خودرو</span></div>
-          <div><b class="mono">3.5–11 kW</b><span>از پرتابل تا دیواری</span></div>
-          <div><b>۱۰۰٪</b><span>ضمانت اصالت کالا</span></div>
+          <div><b data-fa="+۸ سال">8+ years</b><span data-fa="تجربه در تجهیزات خودرو">in automotive equipment</span></div>
+          <div><b class="mono">3.5–11 kW</b><span data-fa="از پرتابل تا دیواری">from portable to wall-mounted</span></div>
+          <div><b data-fa="۱۰۰٪">100%</b><span data-fa="ضمانت اصالت کالا">Guaranteed genuine</span></div>
         </div>
       </div>
 
       <div class="stage" id="stage">
-        <img class="stage-fallback" src="img/hero-img-main.webp" alt="شارژر خودروی برقی">
-        <canvas id="scene" aria-label="نمایش سه‌بعدی شارژر دیواری در حال شارژ"></canvas>
+        <img class="stage-fallback" src="img/hero-img-main.webp" alt="EV charger" data-fa-alt="شارژر خودروی برقی">
+        <canvas id="scene" aria-label="3D view of a wall charger in use" data-fa-aria-label="نمایش سه‌بعدی شارژر دیواری در حال شارژ"></canvas>
         <div class="hud hud-1 glass">
           <svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" stroke="rgba(255,255,255,.1)"/><circle id="ringArc" cx="21" cy="21" r="17" stroke="url(#g)" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="30" transform="rotate(-90 21 21)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#38e1ff"/></linearGradient></defs></svg>
-          <div><span style="color:var(--muted)">وضعیت باتری</span><b id="soc">۷۲٪</b></div>
+          <div><span style="color:var(--muted)" data-fa="وضعیت باتری">Battery level</span> <b id="soc" data-fa="۷۲٪">72%</b></div>
         </div>
-        <div class="hud hud-2 glass"><span class="dot-live"></span><div><span style="color:var(--muted)">توان شارژ</span> <b>7.4 kW</b></div></div>
+        <div class="hud hud-2 glass"><span class="dot-live"></span><div><span style="color:var(--muted)" data-fa="توان شارژ">Charging power</span> <b>7.4 kW</b></div></div>
         <div class="hud hud-3 glass"><span class="tag">TYPE2</span><span class="tag">GB/T</span><span class="tag">CCS2</span></div>
       </div>
     </section>
@@ -374,30 +403,30 @@ main,footer{position:relative;z-index:1}
     </div></div>
 
     <div class="trust reveal">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>ضمانت اصالت کالا</b><span>محصولات اورجینال و قابل پیگیری</span></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><div><b>بررسی سازگاری</b><span>با کانکتور و خودروی شما</span></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>مشاوره تخصصی خرید</b><span>تلفنی و در بله</span></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>ارسال سریع و ایمن</b><span>بسته‌بندی ضدضربه به سراسر کشور</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b data-fa="ضمانت اصالت کالا">Guaranteed genuine</b><span data-fa="محصولات اورجینال و قابل پیگیری">Original, traceable products</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><div><b data-fa="بررسی سازگاری">Compatibility check</b><span data-fa="با کانکتور و خودروی شما">For your connector and your car</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b data-fa="مشاوره تخصصی خرید">Expert buying advice</b><span data-fa="تلفنی و در بله">By phone and on Bale</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b data-fa="ارسال سریع و ایمن">Fast, safe shipping</b><span data-fa="بسته‌بندی ضدضربه به سراسر کشور">Protective packaging, nationwide</span></div></div>
     </div>
 
     <section id="finder" aria-labelledby="fh">
       <div class="finder glass reveal">
         <div style="position:relative">
-          <span class="eyebrow">دستیار انتخاب</span>
-          <h2 id="fh">شارژر مناسب خودروی خودت را در ۱۰ ثانیه پیدا کن</h2>
+          <span class="eyebrow" data-fa="دستیار انتخاب">Charger finder</span>
+          <h2 id="fh" data-fa="شارژر مناسب خودروی خودت را در ۱۰ ثانیه پیدا کن">Find the right charger for your car in 10 seconds</h2>
           <div class="opt-group">
-            <span>کانکتور خودروی شما</span>
+            <span data-fa="کانکتور خودروی شما">Your car’s connector</span>
             <div class="opts" data-group="conn">
-              <button class="opt" type="button" data-v="type2" aria-pressed="true">Type2 (اروپایی)</button>
-              <button class="opt" type="button" data-v="gbt" aria-pressed="false">GB/T (چینی)</button>
+              <button class="opt" type="button" data-v="type2" aria-pressed="true" data-fa="Type2 (اروپایی)">Type 2 (European)</button>
+              <button class="opt" type="button" data-v="gbt" aria-pressed="false" data-fa="GB/T (چینی)">GB/T (Chinese)</button>
             </div>
           </div>
           <div class="opt-group">
-            <span>کجا شارژ می‌کنید؟</span>
+            <span data-fa="کجا شارژ می‌کنید؟">Where do you charge?</span>
             <div class="opts" data-group="use">
-              <button class="opt" type="button" data-v="wall" aria-pressed="true">پارکینگ ثابت خانه</button>
-              <button class="opt" type="button" data-v="portable" aria-pressed="false">جاهای مختلف و سفر</button>
-              <button class="opt" type="button" data-v="v2l" aria-pressed="false">برق گرفتن از خودرو</button>
+              <button class="opt" type="button" data-v="wall" aria-pressed="true" data-fa="پارکینگ ثابت خانه">My own parking space</button>
+              <button class="opt" type="button" data-v="portable" aria-pressed="false" data-fa="جاهای مختلف و سفر">Different places and trips</button>
+              <button class="opt" type="button" data-v="v2l" aria-pressed="false" data-fa="برق گرفتن از خودرو">Power from my car</button>
             </div>
           </div>
         </div>
@@ -407,7 +436,7 @@ main,footer{position:relative;z-index:1}
             <span class="tag" id="rTag">TYPE2 · 7.4 kW</span>
             <h3 id="rName"></h3>
             <p class="why" id="rWhy"></p>
-            <div class="price"><b id="rPrice"></b><small>تومان</small></div>
+            <div class="price"><b id="rPrice"></b><small data-fa="تومان"></small></div>
           </div>
         </div>
       </div>
@@ -415,26 +444,26 @@ main,footer{position:relative;z-index:1}
 
     <section id="cats" aria-labelledby="ch" style="padding-top:1rem">
       <div class="sec-head">
-        <div><span class="eyebrow">دسته‌بندی‌ها</span><h2 id="ch">هر چیزی که خودروی شما لازم دارد</h2></div>
-        <a class="btn" href="#products">همه محصولات</a>
+        <div><span class="eyebrow" data-fa="دسته‌بندی‌ها">Categories</span><h2 id="ch" data-fa="هر چیزی که خودروی شما لازم دارد">Everything your car needs</h2></div>
+        <a class="btn" href="#products" data-fa="همه محصولات">All products</a>
       </div>
       <div class="cats">
-        <a class="cat banner reveal" href="#products"><img src="img/wall-ch01.webp" alt="شارژر دیواری" loading="lazy"></a>
-        <a class="cat banner reveal" href="#products"><img src="img/portable-ch01.webp" alt="شارژرهای پرتابل" loading="lazy"></a>
-        <a class="cat banner reveal" href="#products"><img src="img/janebi01.webp" alt="تجهیزات خودرو برقی" loading="lazy"></a>
-        <a class="cat banner reveal" href="#products"><img src="img/tools01.webp" alt="تجهیزات تعمیرگاهی خودروهای بنزینی" loading="lazy"></a>
-        <a class="cat wide glass reveal" href="#products"><img src="img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp" alt="" loading="lazy"><div><h3>تجهیزات صنعتی</h3><span class="sub">تستر روغن موتور، هیدرولیک و گیربکس، و عیب‌یاب مدار خودرو</span></div><span class="go">←</span></a>
+        <a class="cat banner reveal" href="#products"><img src="img/wall-ch01.webp" alt="Wall chargers" data-fa-alt="شارژر دیواری" loading="lazy"><span class="cat-en" aria-hidden="true"><b>Wall chargers</b><i>Shop now</i></span></a>
+        <a class="cat banner reveal" href="#products"><img src="img/portable-ch01.webp" alt="Portable chargers" data-fa-alt="شارژرهای پرتابل" loading="lazy"><span class="cat-en" aria-hidden="true"><b>Portable chargers</b><i>Shop now</i></span></a>
+        <a class="cat banner reveal" href="#products"><img src="img/janebi01.webp" alt="Car accessories" data-fa-alt="تجهیزات خودرو برقی" loading="lazy"><span class="cat-en" aria-hidden="true"><b>Car accessories</b><i>Shop now</i></span></a>
+        <a class="cat banner reveal" href="#products"><img src="img/tools01.webp" alt="EV equipment" data-fa-alt="تجهیزات تعمیرگاهی خودروهای بنزینی" loading="lazy"><span class="cat-en" aria-hidden="true"><b>EV equipment</b><i>Shop now</i></span></a>
+        <a class="cat wide glass reveal" href="#products"><img src="img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp" alt="" loading="lazy"><div><h3 data-fa="تجهیزات صنعتی">Industrial equipment</h3><span class="sub" data-fa="تستر روغن موتور، هیدرولیک و گیربکس، و عیب‌یاب مدار خودرو">Engine oil, hydraulic, and transmission fluid testers, plus circuit finders</span></div><span class="go" data-fa="←">→</span></a>
       </div>
     </section>
 
     <section id="products" aria-labelledby="ph">
       <div class="sec-head">
-        <div><span class="eyebrow">پرفروش‌ترین‌ها و پیشنهادهای ویژه</span><h2 id="ph">محصولات منتخب</h2></div>
-        <div class="chips" role="group" aria-label="فیلتر محصولات">
-          <button class="chip" type="button" data-f="all" aria-pressed="true">همه</button>
-          <button class="chip" type="button" data-f="charger" aria-pressed="false">شارژر</button>
-          <button class="chip" type="button" data-f="adapter" aria-pressed="false">مبدل و V2L</button>
-          <button class="chip" type="button" data-f="tester" aria-pressed="false">تستر و عیب‌یاب</button>
+        <div><span class="eyebrow" data-fa="پرفروش‌ترین‌ها و پیشنهادهای ویژه">Best sellers and special offers</span><h2 id="ph" data-fa="محصولات منتخب">Featured products</h2></div>
+        <div class="chips" role="group" aria-label="Filter products" data-fa-aria-label="فیلتر محصولات">
+          <button class="chip" type="button" data-f="all" aria-pressed="true" data-fa="همه">All</button>
+          <button class="chip" type="button" data-f="charger" aria-pressed="false" data-fa="شارژر">Chargers</button>
+          <button class="chip" type="button" data-f="adapter" aria-pressed="false" data-fa="مبدل و V2L">Adapters and V2L</button>
+          <button class="chip" type="button" data-f="tester" aria-pressed="false" data-fa="تستر و عیب‌یاب">Testers and diagnostics</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
@@ -443,16 +472,16 @@ main,footer{position:relative;z-index:1}
     <section aria-labelledby="calch">
       <div class="calc glass glow-border reveal">
         <div>
-          <span class="eyebrow">محاسبه‌گر زمان شارژ</span>
-          <h2 id="calch">با این شارژر، باتری من کی پر می‌شود؟</h2>
-          <div class="slider"><label for="cap">ظرفیت باتری <b id="capV">60 kWh</b></label><input id="cap" type="range" min="20" max="110" step="5" value="60"></div>
-          <div class="slider"><label for="pw">توان شارژر <b id="pwV">7.4 kW</b></label><input id="pw" type="range" min="0" max="4" step="1" value="2"></div>
-          <div class="slider"><label for="soc0">شارژ فعلی باتری <b id="soc0V">20%</b></label><input id="soc0" type="range" min="0" max="70" step="5" value="20"></div>
+          <span class="eyebrow" data-fa="محاسبه‌گر زمان شارژ">Charging time calculator</span>
+          <h2 id="calch" data-fa="با این شارژر، باتری من کی پر می‌شود؟">How long will my battery take to charge?</h2>
+          <div class="slider"><label for="cap"><tr-text data-fa="ظرفیت باتری">Battery capacity</tr-text> <b id="capV">60 kWh</b></label><input id="cap" type="range" min="20" max="110" step="5" value="60"></div>
+          <div class="slider"><label for="pw"><tr-text data-fa="توان شارژر">Charger power</tr-text> <b id="pwV">7.4 kW</b></label><input id="pw" type="range" min="0" max="4" step="1" value="2"></div>
+          <div class="slider"><label for="soc0"><tr-text data-fa="شارژ فعلی باتری">Current charge</tr-text> <b id="soc0V">20%</b></label><input id="soc0" type="range" min="0" max="70" step="5" value="20"></div>
         </div>
         <div class="calc-out">
-          <div class="out main"><span>زمان تقریبی تا ۸۰٪</span><b id="t80">۵ ساعت و ۱۰ دقیقه</b><div class="bar"><i id="barFill"></i></div></div>
-          <div class="out"><span>زمان تقریبی تا ۱۰۰٪</span><b id="t100">۷ ساعت و ۴۰ دقیقه</b></div>
-          <p class="note">محاسبه تقریبی با ۹۰٪ بازده شارژ؛ توان واقعی به خودرو و برق ساختمان بستگی دارد.</p>
+          <div class="out main"><span data-fa="زمان تقریبی تا ۸۰٪">Estimated time to 80%</span><b id="t80" data-fa="۵ ساعت و ۱۰ دقیقه">5 hr 24 min</b><div class="bar"><i id="barFill"></i></div></div>
+          <div class="out"><span data-fa="زمان تقریبی تا ۱۰۰٪">Estimated time to 100%</span><b id="t100" data-fa="۷ ساعت و ۴۰ دقیقه">7 hr 12 min</b></div>
+          <p class="note" data-fa="محاسبه تقریبی با ۹۰٪ بازده شارژ؛ توان واقعی به خودرو و برق ساختمان بستگی دارد.">Estimates assume 90% charging efficiency. Actual power depends on your car and your building’s electrical supply.</p>
         </div>
       </div>
     </section>
@@ -460,17 +489,17 @@ main,footer{position:relative;z-index:1}
     <section class="journey" id="journey" aria-labelledby="jh">
       <div class="journey-inner glass">
         <div>
-          <span class="eyebrow">از پریز تا جاده</span>
-          <h2 id="jh">هر شب وصل کنید، هر صبح با باتری پر راه بیفتید</h2>
+          <span class="eyebrow" data-fa="از پریز تا جاده">From outlet to open road</span>
+          <h2 id="jh" data-fa="هر شب وصل کنید، هر صبح با باتری پر راه بیفتید">Plug in every night, leave with a full battery every morning</h2>
           <ol class="jsteps">
-            <li><i>۱</i><div><b>اتصال کانکتور</b><span>Type2 یا GB/T؛ اگر خودرو و شارژر فرق دارند، مبدل مناسب را داریم.</span></div></li>
-            <li><i>۲</i><div><b>بررسی ایمنی و ارت</b><span>شارژر پیش از شروع، اتصال زمین و ولتاژ را چک می‌کند.</span></div></li>
-            <li><i>۳</i><div><b>شارژ با توان ثابت</b><span>با ۷٫۴ کیلووات، حدود ۳۰ کیلومتر برد در هر ساعت.</span></div></li>
-            <li><i>۴</i><div><b>آماده حرکت</b><span>صبح، باتری تا سقفی که تعیین کرده‌اید پر شده است.</span></div></li>
+            <li><i data-fa="۱">1</i><div><b data-fa="اتصال کانکتور">Connect</b><span data-fa="Type2 یا GB/T؛ اگر خودرو و شارژر فرق دارند، مبدل مناسب را داریم.">Type 2 or GB/T. If your car and charger don’t match, we have the right adapter.</span></div></li>
+            <li><i data-fa="۲">2</i><div><b data-fa="بررسی ایمنی و ارت">Safety and grounding check</b><span data-fa="شارژر پیش از شروع، اتصال زمین و ولتاژ را چک می‌کند.">Before it starts, the charger checks the ground connection and voltage.</span></div></li>
+            <li><i data-fa="۳">3</i><div><b data-fa="شارژ با توان ثابت">Steady charging</b><span data-fa="با ۷٫۴ کیلووات، حدود ۳۰ کیلومتر برد در هر ساعت.">At 7.4 kW, you add about 30 km (19 miles) of range every hour.</span></div></li>
+            <li><i data-fa="۴">4</i><div><b data-fa="آماده حرکت">Ready to go</b><span data-fa="صبح، باتری تا سقفی که تعیین کرده‌اید پر شده است.">By morning, the battery is charged to the limit you set.</span></div></li>
           </ol>
         </div>
         <div class="bat-wrap" aria-hidden="true">
-          <div class="bat"><div class="bat-fill"><i></i></div><div class="bat-num" id="batNum">۸٪</div></div>
+          <div class="bat"><div class="bat-fill"><i></i></div><div class="bat-num" id="batNum" data-fa="۸٪">8%</div></div>
           <div class="bat-shadow"></div>
         </div>
       </div>
@@ -479,18 +508,18 @@ main,footer{position:relative;z-index:1}
     <section id="about" aria-labelledby="ah">
       <div class="about">
         <div class="about-img reveal">
-          <img src="img/electric_car_charger_banner_950x700.webp" alt="شارژ خودروی برقی" loading="lazy">
-          <div class="badge8 glass"><b>+۸</b><span style="color:var(--muted);font-size:.85rem">سال تجربه</span></div>
+          <img src="img/electric_car_charger_banner_950x700.webp" alt="EV charging equipment" data-fa-alt="شارژ خودروی برقی" loading="lazy">
+          <div class="badge8 glass"><b data-fa="+۸">8+</b><span style="color:var(--muted);font-size:.85rem" data-fa="سال تجربه">years of experience</span></div>
         </div>
         <div class="reveal">
-          <span class="eyebrow">درباره‌ی شارژرچی</span>
-          <h2 id="ah" style="font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;margin-top:.5rem">دقیقاً همان چیزی را می‌خرید که خودروی‌تان لازم دارد</h2>
-          <p>شارژرچی فروشگاه تخصصی شارژر و لوازم جانبی خودروهای برقی است. از شارژرهای دیواری و قابل‌حمل تا مبدل‌های Type2، GB/T و CCS2، هر محصول را پیش از عرضه از نظر سازگاری و ایمنی بررسی می‌کنیم.</p>
+          <span class="eyebrow" data-fa="درباره‌ی شارژرچی">About Chargerchi</span>
+          <h2 id="ah" style="font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;margin-top:.5rem" data-fa="دقیقاً همان چیزی را می‌خرید که خودروی‌تان لازم دارد">Buy exactly what your car needs</h2>
+          <p data-fa="شارژرچی فروشگاه تخصصی شارژر و لوازم جانبی خودروهای برقی است. از شارژرهای دیواری و قابل‌حمل تا مبدل‌های Type2، GB/T و CCS2، هر محصول را پیش از عرضه از نظر سازگاری و ایمنی بررسی می‌کنیم.">Chargerchi specializes in chargers and accessories for electric vehicles. From wall and portable chargers to Type 2, GB/T, and CCS2 adapters, we check every product for compatibility and safety before we sell it.</p>
           <div class="feat">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>ضمانت اصالت کالا</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>بررسی سازگاری با خودرو</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>مشاوره تخصصی خرید</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>ارسال سریع و ایمن</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><tr-text data-fa="ضمانت اصالت کالا">Guaranteed genuine</tr-text></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><tr-text data-fa="بررسی سازگاری با خودرو">Checked for your car</tr-text></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><tr-text data-fa="مشاوره تخصصی خرید">Expert buying advice</tr-text></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><tr-text data-fa="ارسال سریع و ایمن">Fast, safe shipping</tr-text></div>
           </div>
         </div>
       </div>
@@ -498,8 +527,8 @@ main,footer{position:relative;z-index:1}
 
     <section id="blog" aria-labelledby="bh">
       <div class="sec-head">
-        <div><span class="eyebrow">راهنمای خودرو برقی</span><h2 id="bh">قبل از خرید، بیشتر بدانید</h2></div>
-        <a class="btn" href="#blog">همه مقاله‌ها</a>
+        <div><span class="eyebrow" data-fa="راهنمای خودرو برقی">EV guide</span><h2 id="bh" data-fa="قبل از خرید، بیشتر بدانید">Learn more before you buy</h2></div>
+        <a class="btn" href="#blog" data-fa="همه مقاله‌ها">All articles</a>
       </div>
       <div class="posts" id="posts"></div>
     </section>
@@ -510,44 +539,66 @@ main,footer{position:relative;z-index:1}
   <div class="wrap">
     <div class="foot glass">
       <div>
-        <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span>شارژرچی</a>
-        <p>فروش انواع شارژرهای خودروهای برقی و قطعات مرتبط؛ قیمت منصفانه، بهترین کیفیت.</p>
-        <img class="enamad" src="img/ENAMAD02.webp" alt="نماد اعتماد الکترونیکی" loading="lazy">
+        <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="#04121a" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg></span><tr-text data-fa="شارژرچی">Chargerchi</tr-text></a>
+        <p data-fa="فروش انواع شارژرهای خودروهای برقی و قطعات مرتبط؛ قیمت منصفانه، بهترین کیفیت.">EV chargers and related parts at fair prices and the best quality.</p>
+        <img class="enamad" src="img/ENAMAD02.webp" alt="eNamad trust seal (Iran)" data-fa-alt="نماد اعتماد الکترونیکی" loading="lazy">
       </div>
-      <div><h4>دسترسی سریع</h4><ul><li><a href="#top">خانه</a></li><li><a href="#products">فروشگاه</a></li><li><a href="#blog">وبلاگ</a></li><li><a href="#about">درباره و تماس</a></li></ul></div>
-      <div><h4>دسته‌ها</h4><ul><li>شارژر دیواری</li><li>شارژرهای پرتابل</li><li>تجهیزات خودرو برقی</li><li>تجهیزات صنعتی</li></ul></div>
-      <div class="contact"><h4>تماس با ما</h4><ul><li>تلفن و بله: <b>0914 178 0948</b></li><li>اینستاگرام: <b>@chargerchi_ir</b></li></ul></div>
+      <div><h4 data-fa="دسترسی سریع">Quick links</h4><ul><li><a href="#top" data-fa="خانه">Home</a></li><li><a href="#products" data-fa="فروشگاه">Shop</a></li><li><a href="#blog" data-fa="وبلاگ">Blog</a></li><li><a href="#about" data-fa="درباره و تماس">About and contact</a></li></ul></div>
+      <div><h4 data-fa="دسته‌ها">Categories</h4><ul><li data-fa="شارژر دیواری">Wall chargers</li><li data-fa="شارژرهای پرتابل">Portable chargers</li><li data-fa="تجهیزات خودرو برقی">EV equipment</li><li data-fa="تجهیزات صنعتی">Industrial equipment</li></ul></div>
+      <div class="contact"><h4 data-fa="تماس با ما">Contact us</h4><ul><li><tr-text data-fa="تلفن و بله:">Phone and Bale:</tr-text> <b data-fa="0914 178 0948">+98 914 178 0948</b></li><li><tr-text data-fa="اینستاگرام:">Instagram:</tr-text> <b>@chargerchi_ir</b></li></ul></div>
     </div>
-    <p class="concept">طرح پیشنهادی بازطراحی رابط کاربری شارژرچی · نسخه نمایشی</p>
+    <p class="concept" data-fa="طرح پیشنهادی بازطراحی رابط کاربری شارژرچی · نسخه نمایشی">Redesign proposal for Chargerchi · Demo version · US dollar prices use a sample exchange rate</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* ---------- language: English text lives in the page, Persian in data-fa ---------- */
+const LANG_KEY = 'chargerchi-lang', TITLES = {"en": "Chargerchi · Redesign Proposal", "fa": "شارژرچی | طرح پیشنهادی بازطراحی"};
+let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+const T = (en, fa) => (lang === 'fa' ? fa : en);
+const LANG_ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+function applyText() {
+  document.documentElement.lang = lang; document.documentElement.dir = T('ltr', 'rtl'); document.title = TITLES[lang];
+  document.querySelectorAll('[data-fa]').forEach(el => { el._en ??= el.textContent; el.textContent = T(el._en, el.dataset.fa); });
+  LANG_ATTRS.forEach(a => document.querySelectorAll(`[data-fa-${a}]`).forEach(el => {
+    const k = '_en_' + a; el[k] ??= el.getAttribute(a); el.setAttribute(a, T(el[k], el.getAttribute('data-fa-' + a))); }));
+  const b = document.getElementById('langBtn'); b.textContent = T('فارسی', 'English'); b.lang = T('fa', 'en');
+}
+function switchLang() {
+  lang = T('fa', 'en');
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+}
+applyText();
+document.getElementById('langBtn').addEventListener('click', () => { switchLang(); location.reload(); });
+
 document.documentElement.classList.add('js');
 const U='';
-const fa=n=>Number(n).toLocaleString('fa-IR');
+const fa=n=>Number(n).toLocaleString(T('en-US','fa-IR'));
+/* prices are stored in toman; English shows US dollars at a fixed sample rate */
+const money=n=>lang==='fa'?fa(n):'$'+fa(Math.round(n/25000));
 const products=[
- {n:'شارژر خودرو برقی پرتابل ۷٫۴ کیلووات evran پرو',c:'charger',t:['GB/T','7.4kW'],p:59800000,o:67800000,img:'img/1000269144-1-800x800.webp'},
- {n:'شارژر خودرو برقی ۷٫۴ کیلووات دیواری ایکس ویژن',c:'charger',t:['TYPE2','7.4kW'],p:115000000,o:125000000,img:'img/Wall-mounted-AC-Charger-1-600-600-22-1-1.webp'},
- {n:'شارژر خودرو برقی پرتابل ۷ کیلووات آکسیوس',c:'charger',t:['GB/T','7kW'],p:87800000,o:98000000,img:'img/IMG_20260730_120140-scaled.webp'},
- {n:'شارژر خودرو برقی قابل حمل ۳٫۵ کیلووات رومادا',c:'charger',t:['TYPE2','3.5kW'],p:27800000,o:29900000,img:'img/42702af6-278d-4808-a347-b859719d6275-scaled.webp'},
- {n:'شارژر ۳٫۷ کیلووات پرتابل ایکس ویژن',c:'charger',t:['TYPE2','3.7kW'],p:47800000,o:49000000,img:'img/3.5kW.webp'},
- {n:'مبدل شارژر خودرو TYPE2 به GB/T',c:'adapter',t:['TYPE2→GB/T'],p:13850000,o:16850000,img:'img/mobadel.webp'},
- {n:'تبدیل برگشت جریان V2L کانکتور Type2',c:'adapter',t:['V2L','TYPE2'],p:17980000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
- {n:'تبدیل برگشت جریان V2L کانکتور GB/T',c:'adapter',t:['V2L','GB/T'],p:17550000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
- {n:'تستر کیفیت روغن موتور برند اتول',c:'tester',t:['OIL'],p:15755000,o:19800000,img:'img/1769790772751-scaled.webp'},
- {n:'دستگاه تستر کیفیت روغن هیدرولیک',c:'tester',t:['HYD'],p:15750000,o:18700000,img:'img/IMG_b0b10f3b-0134-43f9-afc3-d72b54af8e44-scaled.webp'},
- {n:'دستگاه تستر روغن گیربکس آتول مدل AS505',c:'tester',t:['AS505'],p:15750000,o:19800000,img:'img/291b4d737b1de0fe9527e3072a32e865dee5f850_1778617937-scaled.webp'},
- {n:'ردیاب و عیب‌یاب مدار خودرو A10222',c:'tester',t:['A10222'],p:28650000,o:29250000,img:'img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp'}
+ {n:T('Evran Pro 7.4 kW Portable EV Charger','شارژر خودرو برقی پرتابل ۷٫۴ کیلووات evran پرو'),c:'charger',t:['GB/T','7.4kW'],p:59800000,o:67800000,img:'img/1000269144-1-800x800.webp'},
+ {n:T('X-Vision 7.4 kW Wall-Mounted EV Charger','شارژر خودرو برقی ۷٫۴ کیلووات دیواری ایکس ویژن'),c:'charger',t:['TYPE2','7.4kW'],p:115000000,o:125000000,img:'img/Wall-mounted-AC-Charger-1-600-600-22-1-1.webp'},
+ {n:T('AUXUS 7 kW Portable EV Charger','شارژر خودرو برقی پرتابل ۷ کیلووات آکسیوس'),c:'charger',t:['GB/T','7kW'],p:87800000,o:98000000,img:'img/IMG_20260730_120140-scaled.webp'},
+ {n:T('ROMADA 3.5 kW Portable EV Charger','شارژر خودرو برقی قابل حمل ۳٫۵ کیلووات رومادا'),c:'charger',t:['TYPE2','3.5kW'],p:27800000,o:29900000,img:'img/42702af6-278d-4808-a347-b859719d6275-scaled.webp'},
+ {n:T('X-Vision 3.7 kW Portable EV Charger','شارژر ۳٫۷ کیلووات پرتابل ایکس ویژن'),c:'charger',t:['TYPE2','3.7kW'],p:47800000,o:49000000,img:'img/3.5kW.webp'},
+ {n:T('Type 2 to GB/T Charging Adapter','مبدل شارژر خودرو TYPE2 به GB/T'),c:'adapter',t:['TYPE2→GB/T'],p:13850000,o:16850000,img:'img/mobadel.webp'},
+ {n:T('V2L Adapter, Type 2 Connector','تبدیل برگشت جریان V2L کانکتور Type2'),c:'adapter',t:['V2L','TYPE2'],p:17980000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
+ {n:T('V2L Adapter, GB/T Connector','تبدیل برگشت جریان V2L کانکتور GB/T'),c:'adapter',t:['V2L','GB/T'],p:17550000,o:19800000,img:'img/IMG_20260814_095506-800x800.webp'},
+ {n:T('AUTOOL Engine Oil Quality Tester','تستر کیفیت روغن موتور برند اتول'),c:'tester',t:['OIL'],p:15755000,o:19800000,img:'img/1769790772751-scaled.webp'},
+ {n:T('Hydraulic Fluid Quality Tester','دستگاه تستر کیفیت روغن هیدرولیک'),c:'tester',t:['HYD'],p:15750000,o:18700000,img:'img/IMG_b0b10f3b-0134-43f9-afc3-d72b54af8e44-scaled.webp'},
+ {n:T('AUTOOL AS505 Transmission Fluid Tester','دستگاه تستر روغن گیربکس آتول مدل AS505'),c:'tester',t:['AS505'],p:15750000,o:19800000,img:'img/291b4d737b1de0fe9527e3072a32e865dee5f850_1778617937-scaled.webp'},
+ {n:T('A10222 Automotive Short and Open Circuit Finder','ردیاب و عیب‌یاب مدار خودرو A10222'),c:'tester',t:['A10222'],p:28650000,o:29250000,img:'img/3b1aa0d8-573f-4256-8297-069f677c17e9-scaled.webp'}
 ];
 const posts=[
- ['راهنمای انتخاب شارژر خانگی خودروی برقی؛ پرتابل یا دیواری، ۳٫۵ تا ۱۱ کیلووات','ev-home-charger-guide'],
- ['تفاوت کانکتورهای TYPE2، GB/T و CCS2؛ چه زمانی به مبدل نیاز دارید؟','ev-charging-connectors'],
- ['زمان و هزینه شارژ خودروی برقی در ایران؛ فرمول محاسبه با مثال','ev-charging-cost-time'],
- ['V2L چیست؟ راهنمای گرفتن برق ۲۲۰ ولت از باتری خودروی برقی','v2l-adapter-guide'],
- ['نصب شارژر خودروی برقی در خانه و آپارتمان؛ برق‌کشی، ارت و ایمنی','ev-charger-installation-safety'],
- ['عادت‌های درست شارژ برای افزایش عمر باتری خودروی برقی','ev-battery-charging-habits']
+ [T('How to Choose a Home EV Charger: Portable or Wall-Mounted, 3.5 to 11 kW','راهنمای انتخاب شارژر خانگی خودروی برقی؛ پرتابل یا دیواری، ۳٫۵ تا ۱۱ کیلووات'),'ev-home-charger-guide'],
+ [T('Type 2, GB/T, and CCS2 Connectors: When Do You Need an Adapter?','تفاوت کانکتورهای TYPE2، GB/T و CCS2؛ چه زمانی به مبدل نیاز دارید؟'),'ev-charging-connectors'],
+ [T('EV Charging Time and Cost in Iran: The Formula, with Examples','زمان و هزینه شارژ خودروی برقی در ایران؛ فرمول محاسبه با مثال'),'ev-charging-cost-time'],
+ [T('What Is V2L? How to Get 220 V Power from Your EV Battery','V2L چیست؟ راهنمای گرفتن برق ۲۲۰ ولت از باتری خودروی برقی'),'v2l-adapter-guide'],
+ [T('Installing an EV Charger at Home: Wiring, Grounding, and Safety','نصب شارژر خودروی برقی در خانه و آپارتمان؛ برق‌کشی، ارت و ایمنی'),'ev-charger-installation-safety'],
+ [T('Charging Habits That Extend Your EV Battery’s Life','عادت‌های درست شارژ برای افزایش عمر باتری خودروی برقی'),'ev-battery-charging-habits']
 ];
 
 // products
@@ -555,11 +606,11 @@ const grid=document.getElementById('grid');
 function card(p){
   const off=Math.round((1-p.p/p.o)*100);
   return `<article class="card glass reveal" data-c="${p.c}">
-    <div class="media"><img src="${U+p.img}" alt="${p.n}" loading="lazy">${off>0?`<span class="off">${fa(off)}٪−</span>`:''}
+    <div class="media"><img src="${U+p.img}" alt="${p.n}" loading="lazy">${off>0?`<span class="off">${T('−'+off+'%',fa(off)+'٪−')}</span>`:''}
       <div class="specs">${p.t.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
     <div class="body"><h3>${p.n}</h3>
-      <div class="row"><div class="price"><b>${fa(p.p)}</b><small>تومان</small><s>${fa(p.o)}</s></div>
-      <button class="add" type="button" aria-label="افزودن ${p.n} به سبد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
+      <div class="row"><div class="price"><b>${money(p.p)}</b>${T('','<small>تومان</small>')}<s>${money(p.o)}</s></div>
+      <button class="add" type="button" aria-label="${T('Add '+p.n+' to cart','افزودن '+p.n+' به سبد')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
 }
 grid.innerHTML=products.map(card).join('');
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
@@ -576,23 +627,23 @@ document.getElementById('q').addEventListener('input',e=>{
 });
 
 // posts
-document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post glass reveal" href="#blog"><img src="img/${p[1]}-1024x576.webp" alt="" loading="lazy"><div class="b"><span>راهنمای خودرو برقی</span><h3>${p[0]}</h3></div></a>`).join('');
+document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post glass reveal" href="#blog"><img src="img/${p[1]}-1024x576.webp" alt="" loading="lazy"><div class="b"><span>${T('EV guide','راهنمای خودرو برقی')}</span><h3>${p[0]}</h3></div></a>`).join('');
 
 // finder
 const pick={conn:'type2',use:'wall'};
 const rec={
- 'type2-wall':[1,'برای پارکینگ ثابت، شارژر دیواری ۷٫۴ کیلووات سریع‌ترین گزینه خانگی است و هر شب باتری را کامل می‌کند.'],
- 'gbt-wall':[0,'برای خودروهای GB/T، این شارژر ۷٫۴ کیلووات هم در پارکینگ و هم در سفر کار می‌کند.'],
- 'type2-portable':[3,'سبک و قابل حمل؛ با هر پریز استاندارد و بدون نیاز به نصب، همه‌جا همراه شماست.'],
- 'gbt-portable':[2,'پرتابل با توان ۷ کیلووات؛ سرعت شارژ نزدیک به دیواری، با امکان جابه‌جایی.'],
- 'type2-v2l':[6,'برق ۲۲۰ ولت را از باتری خودروی Type2 بگیرید؛ برای کمپ، سفر و وسایل برقی.'],
- 'gbt-v2l':[7,'برق ۲۲۰ ولت را از باتری خودروی GB/T بگیرید؛ برای کمپ، سفر و وسایل برقی.']
+ 'type2-wall':[1,T('If you have your own parking space, a 7.4 kW wall charger is the fastest home option and fills the battery every night.','برای پارکینگ ثابت، شارژر دیواری ۷٫۴ کیلووات سریع‌ترین گزینه خانگی است و هر شب باتری را کامل می‌کند.')],
+ 'gbt-wall':[0,T('For GB/T vehicles, this 7.4 kW charger works both at home and on the road.','برای خودروهای GB/T، این شارژر ۷٫۴ کیلووات هم در پارکینگ و هم در سفر کار می‌کند.')],
+ 'type2-portable':[3,T('Light and portable. It works with any standard outlet and needs no installation, so it goes wherever you go.','سبک و قابل حمل؛ با هر پریز استاندارد و بدون نیاز به نصب، همه‌جا همراه شماست.')],
+ 'gbt-portable':[2,T('A 7 kW portable charger: nearly as fast as a wall unit, and you can take it with you.','پرتابل با توان ۷ کیلووات؛ سرعت شارژ نزدیک به دیواری، با امکان جابه‌جایی.')],
+ 'type2-v2l':[6,T('Draw 220 V power from your Type 2 vehicle’s battery for camping, travel, and appliances.','برق ۲۲۰ ولت را از باتری خودروی Type2 بگیرید؛ برای کمپ، سفر و وسایل برقی.')],
+ 'gbt-v2l':[7,T('Draw 220 V power from your GB/T vehicle’s battery for camping, travel, and appliances.','برق ۲۲۰ ولت را از باتری خودروی GB/T بگیرید؛ برای کمپ، سفر و وسایل برقی.')]
 };
 function renderRec(){
   const [i,why]=rec[pick.conn+'-'+pick.use], p=products[i];
   document.getElementById('rImg').src=U+p.img; document.getElementById('rImg').alt=p.n;
   document.getElementById('rName').textContent=p.n; document.getElementById('rWhy').textContent=why;
-  document.getElementById('rTag').textContent=p.t.join(' · '); document.getElementById('rPrice').textContent=fa(p.p);
+  document.getElementById('rTag').textContent=p.t.join(' · '); document.getElementById('rPrice').textContent=money(p.p);
 }
 document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('.opt'); if(!b) return;
@@ -604,7 +655,7 @@ renderRec();
 // charge calculator
 const powers=[3.5,3.7,7.4,11,22];
 const $=id=>document.getElementById(id);
-function dur(h){const m=Math.round(h*60);const H=Math.floor(m/60),M=m%60;return (H?fa(H)+' ساعت':'')+(H&&M?' و ':'')+(M?fa(M)+' دقیقه':'')||'کمتر از ۱ دقیقه';}
+function dur(h){const m=Math.round(h*60);const H=Math.floor(m/60),M=m%60;if(lang!=='fa')return [H?H+' hr':'',M?M+' min':''].filter(Boolean).join(' ')||'Less than 1 min';return (H?fa(H)+' ساعت':'')+(H&&M?' و ':'')+(M?fa(M)+' دقیقه':'')||'کمتر از ۱ دقیقه';}
 function calc(){
   const cap=+$('cap').value,pw=powers[+$('pw').value],s0=+$('soc0').value;
   $('capV').textContent=cap+' kWh';$('pwV').textContent=pw+' kW';$('soc0V').textContent=s0+'%';
@@ -617,7 +668,7 @@ function calc(){
 
 // hud battery animation
 (function(){let s=72;const arc=$('ringArc'),el=$('soc');
-  setInterval(()=>{s=s>=99?60:s+1;el.textContent=fa(s)+'٪';arc.setAttribute('stroke-dashoffset',107-107*s/100);},900);})();
+  setInterval(()=>{s=s>=99?60:s+1;el.textContent=fa(s)+T('%','٪');arc.setAttribute('stroke-dashoffset',107-107*s/100);},900);})();
 
 // reveal on scroll (content stays visible without JS/observer)
 (function(){
@@ -648,7 +699,7 @@ if(fine) document.querySelectorAll('.btn-volt').forEach(b=>{
 (function(){
   const sec=$('journey'),bat=sec.querySelector('.bat'),num=$('batNum'),steps=[...sec.querySelectorAll('.jsteps li')];
   function upd(){const r=sec.getBoundingClientRect();let p=(innerHeight*.8-r.top)/(r.height*.85);p=Math.max(0,Math.min(1,p));
-    const lvl=Math.round(8+p*92);bat.style.setProperty('--lvl',lvl);num.textContent=fa(lvl)+'٪';
+    const lvl=Math.round(8+p*92);bat.style.setProperty('--lvl',lvl);num.textContent=fa(lvl)+T('%','٪');
     steps.forEach((s,i)=>s.classList.toggle('on',p>=i/steps.length-.01));}
   addEventListener('scroll',upd,{passive:true});upd();
 })();
