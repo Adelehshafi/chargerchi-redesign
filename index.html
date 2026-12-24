@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Chargerchi · Redesign Proposal</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Redesign proposal for an EV charger store: product finder, charging time calculator, and a 3D wall charger. Sample prices, no real orders.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adelehshafi.github.io/chargerchi-redesign/">
+<meta property="og:title" content="Chargerchi · Redesign Proposal">
+<meta property="og:description" content="Redesign proposal for an EV charger store: product finder, charging time calculator, and a 3D wall charger. Sample prices, no real orders.">
+<meta property="og:image" content="https://adelehshafi.github.io/chargerchi-redesign/docs/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2338e1ff'/%3E%3Cpath d='M13.2 4 6 13h4.8L10 20l8-9.800h-5z' fill='%2304121a'/%3E%3C/svg%3E">
 <script>
 /* English by default; Persian with ?lang=fa or the language button. */
 (function () {
@@ -21,7 +28,7 @@
 <style>
 /* Layout: night garage lit by charging light; glass panels over a live 3D wallbox, RTL, single column on phones */
 :root{
-  --bg:#070a10; --bg-2:#0b111b; --fg:#e8eef6; --muted:#8e9aab; --faint:#4f5b6c;
+  --bg:#070a10; --bg-2:#0b111b; --fg:#e8eef6; --muted:#8e9aab; --faint:#8592a4;
   --volt:#38e1ff; --volt-2:#7c8cff; --volt-soft:rgba(56,225,255,.14); --ok:#5ef0a6; --sale:#ff6b8b;
   --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08); --line:rgba(255,255,255,.09); --line-2:rgba(56,225,255,.35);
   --shadow:0 30px 80px rgba(0,0,0,.55);
@@ -60,7 +67,8 @@ section{padding-block:4.5rem}
 .sec-head p{color:var(--muted);max-width:32rem}
 
 /* announcement + header */
-.topbar{font-size:.82rem;color:var(--muted);text-align:center;padding-block:.55rem;border-bottom:1px solid var(--line)}
+.topbar{font-size:.82rem;color:var(--muted);text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--line)}
+.topbar .tagline{color:var(--volt);font-weight:700}
 .topbar b{color:var(--fg);font-family:var(--f-mono);font-weight:500;direction:ltr;display:inline-block}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:14px}
 .nav{display:flex;align-items:center;gap:1.4rem;padding:.65rem .8rem .65rem 1.3rem}
@@ -91,7 +99,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block
 .stats span{font-size:.85rem;color:var(--muted)}
 .stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;max-width:100%}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage-fallback{position:absolute;inset:8%;border-radius:32px;object-fit:cover;opacity:0;transition:opacity .4s}
+.stage-fallback{position:absolute;inset:8%;width:84%;height:84%;border-radius:32px;object-fit:cover;opacity:0;transition:opacity .4s}
 .stage.no-webgl .stage-fallback{opacity:1}
 .hud{position:absolute;padding:.75rem 1rem;border-radius:18px;font-size:.82rem;display:flex;align-items:center;gap:.7rem;animation:float 6s ease-in-out infinite}
 .hud b{font-family:var(--f-mono);font-size:1.05rem}
@@ -155,7 +163,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block
 .card .media{position:relative;aspect-ratio:1/1;background:linear-gradient(160deg,#121b28,#0a0f17);overflow:hidden}
 .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .media img{transform:scale(1.06)}
-.off{position:absolute;top:12px;right:12px;background:var(--sale);color:#fff;font-weight:800;font-size:.78rem;padding:.25rem .6rem;border-radius:10px;font-family:var(--f-mono)}
+.off{position:absolute;top:12px;right:12px;background:var(--sale);color:#24040c;font-weight:800;font-size:.78rem;padding:.25rem .6rem;border-radius:10px;font-family:var(--f-mono)}
 .card .specs{position:absolute;bottom:10px;left:10px;display:flex;gap:.35rem}
 .card .specs .tag{background:rgba(4,10,18,.7);backdrop-filter:blur(8px)}
 .card .body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
@@ -333,7 +341,7 @@ main,footer{position:relative;z-index:1}
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="topbar"><tr-text data-fa="مشاوره رایگان خرید:">Free buying advice:</tr-text> <b data-fa="0914 178 0948">+98 914 178 0948</b> <tr-text data-fa="· پاسخ‌گویی در بله · اینستاگرام">· Also on Bale messenger · Instagram</tr-text> <b>@chargerchi_ir</b></div>
+<div class="topbar"><tr-text class="tagline" data-fa="طرح پیشنهادی، نه فروشگاه رسمی ·">Design proposal, not the official store ·</tr-text> <tr-text data-fa="مشاوره رایگان خرید:">Free buying advice:</tr-text> <b data-fa="0914 178 0948">+98 914 178 0948</b> <tr-text data-fa="· پاسخ‌گویی در بله · اینستاگرام">· Also on Bale messenger · Instagram</tr-text> <b>@chargerchi_ir</b></div>
 
 <header>
   <div class="wrap">
